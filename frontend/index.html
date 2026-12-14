@@ -15,7 +15,9 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="./css/brain-gym.css">
   <link rel="stylesheet" href="./css/voice.css">
+  <link rel="stylesheet" href="./css/personal-workspace.css">
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/personal-workspace.js"></script>
 </head>
 
 <body>
@@ -41,10 +43,35 @@
         <button class="nav-item" type="button" data-section="conversations"><span class="nav-icon"
             aria-hidden="true">▤</span><span>Conversations</span></button>
         <p class="nav-label nav-label-spaced">Your space</p>
-        <button class="nav-item" type="button" data-planned="Saved Notes"><span class="nav-icon"
-            aria-hidden="true">◇</span><span>Saved Notes</span><span class="planned-mini">Soon</span></button>
-        <button class="nav-item" type="button" id="settings-button"><span class="nav-icon"
-            aria-hidden="true">⚙</span><span>Settings</span></button>
+
+        <button class="nav-item" type="button" data-personal-section="dashboard">
+          <span class="nav-icon" aria-hidden="true">▦</span>
+          <span>My Dashboard</span>
+        </button>
+
+        <button class="nav-item" type="button" data-personal-section="music">
+          <span class="nav-icon" aria-hidden="true">♫</span>
+          <span>Music Library</span>
+        </button>
+
+        <button class="nav-item" type="button" data-personal-section="tasks">
+          <span class="nav-icon" aria-hidden="true">✓</span>
+          <span>My Tasks</span>
+        </button>
+
+        <button class="nav-item" type="button" data-personal-section="notes">
+          <span class="nav-icon" aria-hidden="true">✎</span>
+          <span>My Notes</span>
+        </button>
+
+        <button class="nav-item" type="button" data-personal-section="focus">
+          <span class="nav-icon" aria-hidden="true">◷</span>
+          <span>Focus Mode</span>
+        </button>
+        <button class="nav-item" type="button" id="settings-button">
+          <span class="nav-icon" aria-hidden="true">⚙</span>
+          <span>Settings</span>
+        </button>
       </nav>
       <div class="sidebar-bottom">
         <button class="subtle-link" type="button" id="about-button"><span aria-hidden="true">i</span> About
