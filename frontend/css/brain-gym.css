@@ -1,0 +1,396 @@
+/* =========================================
+   ROSE BRAIN GYM
+========================================= */
+
+.brain-gym-view {
+  padding-top: 34px;
+  padding-bottom: 45px;
+}
+
+/* Header */
+
+.brain-gym-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.brain-gym-header h1 {
+  margin: 9px 0 8px;
+  font: 800 30px "Manrope", sans-serif;
+  letter-spacing: -1px;
+}
+
+.brain-gym-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.brain-gym-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border: 1px solid #e5defd;
+  border-radius: 30px;
+  background: var(--violet-pale);
+  color: var(--violet-dark);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Statistics */
+
+.brain-gym-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 38px;
+}
+
+.brain-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 105px;
+  padding: 19px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  transition: transform .2s, border-color .2s;
+}
+
+.brain-stat-card:hover {
+  transform: translateY(-3px);
+  border-color: #d9cffb;
+}
+
+.brain-stat-card span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.brain-stat-card strong {
+  color: var(--ink);
+  font: 800 25px "Manrope", sans-serif;
+}
+
+/* Section headings */
+
+.brain-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 19px;
+}
+
+.brain-section-heading h2 {
+  margin: 7px 0 0;
+  font: 800 21px "Manrope", sans-serif;
+  letter-spacing: -.5px;
+}
+
+/* Game cards */
+
+.brain-game-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.brain-game-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 245px;
+  padding: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+
+.brain-game-card:hover {
+  transform: translateY(-4px);
+  border-color: #dcd3fa;
+  box-shadow: 0 15px 35px rgba(34, 28, 72, .09);
+}
+
+.brain-game-card.featured {
+  border-color: #ded5ff;
+  background: linear-gradient(145deg, #ffffff, #f8f6ff);
+}
+
+.brain-game-icon {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  margin-bottom: 17px;
+  border-radius: 13px;
+  background: var(--violet-pale);
+  font-size: 22px;
+}
+
+.brain-game-card .eyebrow {
+  color: var(--violet);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+
+.brain-game-card h3 {
+  margin: 8px 0;
+  font: 800 18px "Manrope", sans-serif;
+}
+
+.brain-game-card p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Difficulty selector */
+
+.brain-game-card label {
+  margin-bottom: 7px;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.brain-game-card select {
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.brain-game-card select:focus,
+.word-game-panel input:focus {
+  outline: 3px solid rgba(116, 87, 217, .15);
+  border-color: var(--violet);
+}
+
+/* Buttons */
+
+.brain-gym-view .primary-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 17px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--violet);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.brain-gym-view .primary-button:hover {
+  background: var(--violet-dark);
+  transform: translateY(-1px);
+}
+
+.brain-gym-view .primary-button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.brain-game-card .primary-button {
+  width: 100%;
+}
+
+/* Coming soon */
+
+.brain-game-card.coming-soon {
+  background: #fcfbfe;
+}
+
+.game-status {
+  display: inline-block;
+  margin-top: auto;
+  padding: 7px 12px;
+  border: 1px solid #e9e5f4;
+  border-radius: 20px;
+  background: #f5f3fa;
+  color: #88839e;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Word Formation panel */
+
+.word-game-panel {
+  margin-top: 35px;
+  padding: 30px;
+  border: 1px solid #e5defd;
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 25px;
+}
+
+.word-game-panel > p:first-of-type {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.scrambled-word {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 115px;
+  margin: 22px 0;
+  border: 1px dashed #d7ccfa;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f7f4ff, #fdfcff);
+  color: var(--violet-dark);
+  font: 800 37px "Manrope", sans-serif;
+  letter-spacing: 12px;
+}
+
+.word-game-hint {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.word-game-hint span {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.word-game-panel form {
+  display: flex;
+  gap: 12px;
+}
+
+.word-game-panel input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+.word-game-panel input:disabled {
+  background: #f7f6fa;
+  cursor: not-allowed;
+}
+
+#word-game-result {
+  min-height: 25px;
+  margin-top: 18px;
+  color: var(--violet-dark);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.brain-gym-view .outline-button {
+  padding: 11px 16px;
+  border: 1px solid #ded5fa;
+  border-radius: 9px;
+  background: white;
+  color: var(--violet-dark);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.brain-gym-view .outline-button:hover {
+  background: var(--violet-pale);
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+  .brain-gym-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .brain-gym-view {
+    padding-top: 22px;
+  }
+
+  .brain-gym-header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .brain-gym-header h1 {
+    font-size: 24px;
+  }
+
+  .brain-gym-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+
+  .brain-stat-card {
+    min-height: 90px;
+    padding: 14px;
+  }
+
+  .brain-stat-card strong {
+    font-size: 22px;
+  }
+
+  .brain-game-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brain-game-card {
+    padding: 20px;
+  }
+
+  .word-game-panel {
+    padding: 19px;
+  }
+
+  .word-game-panel form {
+    flex-direction: column;
+  }
+
+  .word-game-panel form button {
+    width: 100%;
+  }
+
+  .scrambled-word {
+    min-height: 95px;
+    font-size: 29px;
+    letter-spacing: 8px;
+  }
+}
