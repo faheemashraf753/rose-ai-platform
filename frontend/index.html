@@ -14,6 +14,7 @@
     rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="./css/brain-gym.css">
+  <link rel="stylesheet" href="./css/voice.css">
   <script type="module" src="js/main.js"></script>
 </head>
 
@@ -304,9 +305,34 @@
         <form class="chat-composer" id="chat-form">
           <label class="visually-hidden" for="chat-prompt">Write a message</label>
           <textarea id="chat-prompt" rows="1" maxlength="10000" placeholder="Write your message..." required></textarea>
-          <div class="chat-composer-bottom"><span id="chat-composer-assistant">General Assistant</span><button
-              class="send-button" type="submit" aria-label="Send message"><span>Send</span><span
-                aria-hidden="true">↑</span></button></div>
+          <div class="voice-controls">
+            <div class="voice-input-group">
+              <button type="button" class="voice-button" id="voice-mic-button" aria-label="Start voice input"
+                title="Speak to ROSE">
+                🎙
+              </button>
+              <span id="voice-status" class="voice-status">Voice ready</span>
+            </div>
+
+            <div class="voice-output-group">
+              <button type="button" class="voice-button" id="voice-toggle-button" aria-pressed="true"
+                title="Toggle voice responses">
+                🔊 Voice On
+              </button>
+
+              <button type="button" class="voice-button" id="voice-stop-button" title="Stop speaking">
+                ■ Stop
+              </button>
+            </div>
+          </div>
+
+          <div class="chat-composer-bottom">
+            <span id="chat-composer-assistant">General Assistant</span>
+            <button class="send-button" type="submit" aria-label="Send message">
+              <span>Send</span>
+              <span aria-hidden="true">↑</span>
+            </button>
+          </div>
         </form>
         <p class="chat-disclaimer">ROSE can make mistakes. Review important information.</p>
       </section>

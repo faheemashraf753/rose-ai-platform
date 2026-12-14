@@ -1,4 +1,13 @@
 import { initializeBrainGym, refreshBrainGymProgress } from "./brain-gym.js";
+import {
+  initializeVoiceMode,
+  startListening,
+  stopListening,
+  speakText,
+  stopSpeaking,
+  isSpeechRecognitionSupported,
+  isSpeechSynthesisSupported
+} from "./voice.js";
 import { get, remove } from "./api.js";
 import {
   assistantIcon,
@@ -22,6 +31,8 @@ const state = {
   toastTimer: null,
   health: null
 };
+
+let voiceControls = null;
 
 const homeView = document.getElementById("home-view");
 const brainGymView = document.getElementById("brain-gym-view");
@@ -204,6 +215,9 @@ async function submitMessage(message, sourceInput) {
     pending.remove();
 
     appendMessage(messagesList, "assistant", result.message);
+
+    // Speak ROSE's response when voice output is enabled.
+    voiceControls?.speak(result.message);
 
     if (result.title) {
       document.getElementById("chat-title").textContent = result.title;
@@ -563,6 +577,106 @@ function setActiveNav(section) {
   });
 }
 
+// =========================================
+// ROSE VOICE CONTROLS
+// =========================================
+
+function initializeVoiceControls() {
+  const micButton = document.getElementById("voice-mic-button");
+  const toggleButton = document.getElementById("voice-toggle-button");
+  const stopButton = document.getElementById("voice-stop-button");
+  const status = document.getElementById("voice-status");
+
+  let voiceOutputEnabled = true;
+
+  const recognitionSupported = isSpeechRecognitionSupported();
+  const synthesisSupported = isSpeechSynthesisSupported();
+
+  if (!recognitionSupported) {
+    micButton.disabled = true;
+    status.textContent = "Microphone unavailable";
+  }
+
+  if (!synthesisSupported) {
+    toggleButton.disabled = true;
+    stopButton.disabled = true;
+    toggleButton.textContent = "Voice unavailable";
+    voiceOutputEnabled = false;
+  }
+
+  initializeVoiceMode({
+    onTranscript: (transcript) => {
+      const prompt = document.getElementById("chat-prompt");
+
+      prompt.value = transcript;
+
+      submitMessage(transcript, prompt);
+    },
+
+    onStatusChange: (currentStatus) => {
+      const listening = currentStatus === "listening";
+
+      status.textContent = listening ? "Listening..." : "Voice ready";
+
+      status.classList.toggle("is-listening", listening);
+      micButton.classList.toggle("is-listening", listening);
+
+      micButton.setAttribute(
+        "aria-label",
+        listening ? "Stop voice input" : "Start voice input"
+      );
+    },
+
+    onError: (error) => {
+      status.textContent = "Voice error: " + error;
+    }
+  });
+
+  micButton.addEventListener("click", () => {
+    if (micButton.classList.contains("is-listening")) {
+      stopListening();
+    } else {
+      startListening();
+    }
+  });
+
+  toggleButton.addEventListener("click", () => {
+    voiceOutputEnabled = !voiceOutputEnabled;
+
+    toggleButton.textContent = voiceOutputEnabled
+      ? "🔊 Voice On"
+      : "🔇 Voice Off";
+
+    toggleButton.classList.toggle(
+      "is-disabled",
+      !voiceOutputEnabled
+    );
+
+    toggleButton.setAttribute(
+      "aria-pressed",
+      String(voiceOutputEnabled)
+    );
+
+    if (!voiceOutputEnabled) {
+      stopSpeaking();
+    }
+  });
+
+  stopButton.addEventListener("click", stopSpeaking);
+
+  return {
+    speak: (text) => {
+      if (voiceOutputEnabled) {
+        speakText(text);
+      }
+    }
+  };
+}
+
+// =========================================
+// EVENT LISTENERS
+// =========================================
+
 function wireEvents() {
   document
     .getElementById("home-prompt-form")
@@ -754,11 +868,18 @@ function wireEvents() {
   });
 }
 
+// =========================================
+// APPLICATION INITIALIZATION
+// =========================================
+
 async function initialize() {
   wireEvents();
 
   // Initialize Brain Gym event listeners.
   initializeBrainGym();
+
+  // Initialize ROSE Voice Mode.
+  voiceControls = initializeVoiceControls();
 
   try {
     await loadAssistants();
