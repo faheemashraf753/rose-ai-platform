@@ -240,7 +240,7 @@
   font-weight: 700;
 }
 
-/* Word Formation panel */
+/* Game panels */
 
 .word-game-panel {
   margin-top: 35px;
@@ -257,6 +257,8 @@
   font-size: 12px;
   font-weight: 600;
 }
+
+/* Word Formation */
 
 .scrambled-word {
   display: flex;
@@ -306,7 +308,8 @@
   cursor: not-allowed;
 }
 
-#word-game-result {
+#word-game-result,
+#number-game-result {
   min-height: 25px;
   margin-top: 18px;
   color: var(--violet-dark);
@@ -329,6 +332,85 @@
 
 .brain-gym-view .outline-button:hover {
   background: var(--violet-pale);
+}
+
+/* =========================================
+   NUMBER SERIES
+========================================= */
+
+.number-game-panel {
+  background:
+    radial-gradient(circle at top right, rgba(229, 220, 255, .3), transparent 35%),
+    var(--paper);
+}
+
+.number-sequence {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0;
+  padding: 25px 15px;
+  border: 1px dashed #d7ccfa;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #f7f4ff, #fdfcff);
+}
+
+.number-sequence-item {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  border: 1px solid #e5defd;
+  border-radius: 13px;
+  background: white;
+  color: var(--ink);
+  font: 800 22px "Manrope", sans-serif;
+  box-shadow: 0 4px 12px rgba(34, 28, 72, .05);
+}
+
+.number-sequence-item.missing {
+  border: 2px dashed var(--violet);
+  background: var(--violet-pale);
+  color: var(--violet-dark);
+  font-size: 27px;
+}
+
+.number-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 22px;
+}
+
+.number-option-button {
+  min-height: 58px;
+  border: 1px solid #ded5fa;
+  border-radius: 12px;
+  background: white;
+  color: var(--violet-dark);
+  font: 800 19px "Manrope", sans-serif;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, transform .2s, box-shadow .2s;
+}
+
+.number-option-button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: var(--violet);
+  background: var(--violet-pale);
+  box-shadow: 0 7px 18px rgba(116, 87, 217, .12);
+}
+
+.number-option-button:focus-visible {
+  outline: 3px solid rgba(116, 87, 217, .2);
+  outline-offset: 3px;
+}
+
+.number-option-button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
 }
 
 /* Responsive layout */
@@ -392,5 +474,21 @@
     min-height: 95px;
     font-size: 29px;
     letter-spacing: 8px;
+  }
+
+  .number-sequence {
+    gap: 8px;
+    padding: 17px 10px;
+  }
+
+  .number-sequence-item {
+    width: 52px;
+    height: 52px;
+    font-size: 18px;
+  }
+
+  .number-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 }

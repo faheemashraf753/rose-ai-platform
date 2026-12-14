@@ -58,6 +58,7 @@
         </div>
       </div>
     </aside>
+
     <div class="mobile-scrim" id="mobile-scrim"></div>
 
     <main class="main-content">
@@ -67,6 +68,7 @@
             class="brand-name">ROSE</span></a>
         <button class="icon-button" id="mobile-new-chat" type="button" aria-label="New conversation">+</button>
       </header>
+
       <div class="topbar">
         <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-divider">/</span><strong
             id="topbar-title">Home</strong></div>
@@ -165,6 +167,7 @@
             Platform</span><span>Built for focused work</span></footer>
       </section>
 
+      <!-- BRAIN GYM -->
       <section class="page-view brain-gym-view" id="brain-gym-view" hidden>
 
         <div class="brain-gym-header">
@@ -228,12 +231,22 @@
               </button>
             </article>
 
-            <article class="brain-game-card coming-soon">
+            <article class="brain-game-card featured">
               <span class="brain-game-icon">🔢</span>
               <span class="eyebrow">NUMBER GAME</span>
               <h3>Number Series</h3>
-              <p>Find patterns and discover the missing number.</p>
-              <span class="game-status">Coming Soon</span>
+              <p>Find patterns and discover the missing number in each sequence.</p>
+
+              <label for="number-difficulty">Difficulty</label>
+              <select id="number-difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+
+              <button class="primary-button" id="start-number-game" type="button">
+                Start Challenge →
+              </button>
             </article>
 
             <article class="brain-game-card coming-soon">
@@ -254,6 +267,7 @@
 
           </div>
 
+          <!-- WORD FORMATION PANEL -->
           <div class="word-game-panel" id="word-game-panel" hidden>
             <div class="brain-section-heading">
               <div>
@@ -282,8 +296,40 @@
             </button>
           </div>
 
+          <!-- NUMBER SERIES PANEL -->
+          <div class="word-game-panel number-game-panel" id="number-game-panel" hidden>
+            <div class="brain-section-heading">
+              <div>
+                <span class="eyebrow">NUMBER SERIES</span>
+                <h2>Find the missing number</h2>
+              </div>
+            </div>
+
+            <p id="number-game-difficulty">Easy Challenge</p>
+
+            <div class="number-sequence" id="number-sequence" aria-label="Number sequence">
+              <!-- Sequence will be generated here -->
+            </div>
+
+            <p class="word-game-hint">
+              Hint: <span id="number-game-hint">Your hint will appear here.</span>
+            </p>
+
+            <div class="number-options" id="number-options" aria-label="Answer options">
+              <!-- Answer buttons will be generated here -->
+            </div>
+
+            <div id="number-game-result" role="status" aria-live="polite"></div>
+
+            <button class="outline-button" id="next-number-game" type="button" hidden>
+              Next Challenge →
+            </button>
+          </div>
+
         </div>
       </section>
+
+      <!-- CHAT VIEW -->
       <section class="page-view chat-view" id="chat-view" hidden>
         <div class="chat-topline">
           <button class="back-button" id="back-to-home" type="button"><span aria-hidden="true">←</span>
@@ -351,6 +397,7 @@
     <p class="dialog-note">V1 includes the General and Coding assistants. Research and Document assistants are planned
       and are not active yet.</p>
   </dialog>
+
   <dialog class="app-dialog" id="team-dialog">
     <div class="dialog-heading">
       <div>
@@ -370,6 +417,7 @@
       </div>
     </div>
   </dialog>
+
   <dialog class="app-dialog conversations-dialog" id="conversations-dialog">
     <div class="dialog-heading">
       <div>
@@ -381,6 +429,7 @@
       <p class="empty-state">Loading conversations...</p>
     </div>
   </dialog>
+
   <dialog class="app-dialog settings-dialog" id="settings-dialog">
     <div class="dialog-heading">
       <div>
@@ -395,6 +444,7 @@
     <p class="setup-hint">To enable AI replies, set AI_API_KEY in the root .env file, then restart FastAPI. Never put
       the key in frontend files.</p>
   </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 

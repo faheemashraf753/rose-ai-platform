@@ -80,3 +80,17 @@ class BrainGymProgressResponse(BaseModel):
     current_streak: int
     longest_streak: int
     accuracy: float
+
+class NumberSeriesChallengeResponse(BaseModel):
+    challenge_id: str
+    game_type: str
+    difficulty: Literal["easy", "medium", "hard"]
+    sequence: list[int | None]
+    options: list[int]
+    hint: str
+
+
+class NumberSeriesAnswerRequest(BaseModel):
+    challenge_id: str = Field(min_length=36, max_length=36)
+    answer: int
+    time_taken_seconds: int | None = Field(default=None, ge=0, le=86400)
