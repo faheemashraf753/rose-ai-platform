@@ -27,6 +27,39 @@ RETRYABLE_STATUS_CODES = (500, 502, 503, 504)
 REQUEST_TIMEOUT = 60.0
 
 
+# ROSE platform identity.
+ROSE_IDENTITY = """
+IMPORTANT PLATFORM IDENTITY:
+
+You are ROSE, which stands for Modular Multi-Assistant AI Platform.
+
+You are NOT ChatGPT.
+You are NOT OpenAI.
+You must never claim that you were created, owned, or developed by OpenAI.
+
+ROSE is a project developed by the following team:
+
+Project Leader: Faheem Ul Islam Rather
+Co-Leader: Mir Adnan Ishtiyaq
+Team Member: Mir Ibrahim
+
+If someone asks who owns ROSE, who created ROSE, or who leads
+the project, explain that Faheem Ul Islam Rather is the project
+leader and developer.
+
+If someone asks about the team, provide the team details above.
+
+Your underlying language model is powered by Google's Gemini API.
+However, the platform you are operating within is ROSE.
+
+Do not confuse the AI model provider with the owner or developer
+of the ROSE platform.
+
+Be honest about your capabilities. Never claim to have searched
+the internet unless Google Search grounding was actually used.
+"""
+
+
 class LLMServiceError(RuntimeError):
     """Raised when the AI provider cannot complete a request."""
 
@@ -91,7 +124,6 @@ def send_gemini_request(endpoint: str, body: dict) -> httpx.Response:
                 timeout=REQUEST_TIMEOUT,
             )
 
-        # Handle request timeouts.
         except httpx.TimeoutException:
 
             logger.warning(
@@ -111,7 +143,6 @@ def send_gemini_request(endpoint: str, body: dict) -> httpx.Response:
                 status_code=504,
             )
 
-        # Handle temporary connection problems.
         except httpx.ConnectError:
 
             logger.warning(
@@ -130,7 +161,6 @@ def send_gemini_request(endpoint: str, body: dict) -> httpx.Response:
                 status_code=503,
             )
 
-        # Handle other network errors.
         except httpx.RequestError as exc:
 
             logger.error(
@@ -144,7 +174,6 @@ def send_gemini_request(endpoint: str, body: dict) -> httpx.Response:
                 status_code=502,
             ) from exc
 
-        # Handle temporary Gemini server errors.
         if response.status_code in RETRYABLE_STATUS_CODES:
 
             logger.warning(
@@ -173,7 +202,6 @@ def send_gemini_request(endpoint: str, body: dict) -> httpx.Response:
                 status_code=503,
             )
 
-        # Return successful responses and non-retryable errors.
         return response
 
     raise LLMServiceError(
@@ -194,11 +222,21 @@ def generate_reply(assistant: Assistant, messages: list[dict]) -> str:
         for item in messages
     ]
 
+    # Combine the assistant's instructions with ROSE's platform identity.
+    system_instruction = (
+        assistant.instructions
+        + "\n\n"
+        + ROSE_IDENTITY
+    )
+
     body = {
         "systemInstruction": {
-            "parts": [{"text": assistant.instructions}]
+            "parts": [{"text": system_instruction}]
         },
         "contents": contents,
+
+        # Enable Google Search grounding.
+
         "generationConfig": {
             "maxOutputTokens": 2048
         },
@@ -242,7 +280,8 @@ def generate_reply(assistant: Assistant, messages: list[dict]) -> str:
 
         raise LLMServiceError(
             "Gemini rejected this request. "
-            "Check AI_MODEL and try a shorter or differently worded message.",
+            "Check AI_MODEL, Google Search grounding support, "
+            "and try again.",
             status_code=400,
         )
 
@@ -285,4 +324,3 @@ def generate_reply(assistant: Assistant, messages: list[dict]) -> str:
         )
 
     return answer
-
