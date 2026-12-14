@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.config import PROJECT_ROOT, settings
 from app.database.connection import DatabaseUnavailableError
-from app.routes import assistants, chat, conversations, health
+from app.routes import assistants, brain_gym, chat, conversations, health
 from app.services.llm_service import LLMServiceError
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -31,6 +31,7 @@ app.include_router(health.router, prefix="/api", tags=["health"])
 app.include_router(assistants.router, prefix="/api", tags=["assistants"])
 app.include_router(chat.router, prefix="/api", tags=["chat"])
 app.include_router(conversations.router, prefix="/api", tags=["conversations"])
+app.include_router(brain_gym.router, prefix="/api", tags=["brain-gym"])
 
 
 @app.exception_handler(DatabaseUnavailableError)
